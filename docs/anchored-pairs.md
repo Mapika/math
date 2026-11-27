@@ -24,6 +24,10 @@ two. Multiplicities greater than two impose exactly the same universal
 condition as multiplicity two. [Neumann-Lara, acyclic colorings](https://fpsac-archive.github.io/FPSAC99/ARTICLES/41Lara.pdf) ·
 [Undirected convention](https://dmtcs.episciences.org/articles/7040/download)
 
+For an input mask of arbitrary size, recognizing this universal property
+is $\Pi_2^{\mathrm P}$-complete even when each pair of rows is observed
+together only once. [Complexity of universal masks](universal-anchored-masks.md)
+
 ## The affine description
 
 Divide each row by its anchor entry. This invertible positive scaling

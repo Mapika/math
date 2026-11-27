@@ -45,8 +45,7 @@ $$
  \end{aligned}                                                   \tag{3}
 $$
 These particular invariant families show that positive limiting loss can
-occur on an escaping orbit. Whether almost every escaping orbit has zero
-limiting loss remains open in wider networks. The odd-width examples
+occur on an escaping orbit. At depth two, [almost every invertible start has zero limiting loss](thermal-generic-spectrum.md). For greater depths the generic wider case remains open. The odd-width examples
 exhibit simultaneous diverging and vanishing singular values. A
 permutation-invariant construction gives this behavior in every width
 at least three. [Treviño, §12.4](https://arxiv.org/html/2610.05551v1#S12.SS4) ·

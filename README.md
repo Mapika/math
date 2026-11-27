@@ -4,6 +4,10 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 ## Matrix completion
 
+**How hard is it to recognize a pattern that works for every data set?** Suppose one column is fully observed and every other column observes a pair of rows. Recognizing patterns where every positive assignment admits a nonnegative rank-two fit is complete for the second level $\Pi_2^{\mathrm P}$ of the polynomial hierarchy. This also holds with no repeated pair. Equivalently, it is that hard to recognize simple graphs for which every orientation admits a partition into two acyclic vertex sets, even at maximum degree twelve. [Theorem and proof](docs/universal-anchored-masks.md) · [Exact checks](examples/universal_anchored_masks.py)
+
+**When is sparse rank-two completion tractable?** For positive rational data, an exact algorithm reduces the work to a graph whose size is linear in the number of independent cycles. If no two vertices of degree at least three are adjacent after pruning leaves, every positive assignment admits a strictly positive rank-two fit. [Path reductions and running time](docs/sparse-paths.md) · [Exact solver](examples/sparse_paths.py)
+
 **When can four rows of positive observations be filled without negative entries?** For four rows and any number of columns, 17 minimal observation patterns characterize failure. If no selection of whole columns has one of those patterns, every positive data set that fits a real matrix of rank at most two also fits a nonnegative one of rank at most two. If a pattern permits failure, at most ten whole columns suffice to demonstrate it. Ten is sharp. The proof treats all column counts, and the accompanying program classifies any supplied pattern. [Four-row theorem](docs/four-row-completion.md) · [Classifier](examples/four_row_classifier.py) · [Original question](https://doi.org/10.1016/j.laa.2026.04.032)
 
 **How many observations per column make a nonnegative rank-two fit hard?** If all observations are positive and each column has at most two, a positive completion of rank at most two always exists. Allowing three makes exact feasibility NP-hard, even with only the values 1 and 3, at most five observations per row, and a guaranteed signed rank-two fit. With the values 1, 2 and 3, four observations per row already suffice for hardness. These instances force some missing entries to zero. A two-value reduction at the same degree bounds uses 1 and the golden ratio. A separate reduction with at most nineteen observations per row gives a uniform error gap. It is NP-hard to distinguish an exact positive fit from data for which every pair of nonnegative factors of inner dimension two misses some observed entry by more than 0.01. The reductions have written proofs. The Python example checks small witnesses and the arithmetic behind the gap using exact fractions. [Two-versus-three threshold](docs/sparse-completion.md) · [Four-per-row proof](docs/four-observations-per-row.md) · [Golden-ratio proof](docs/two-observation-values.md) · [Error-gap proof](docs/sparse-completion-gap.md) · [Exact checks](examples/sparse_completion.py)
@@ -14,9 +18,11 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 ## Deep linear networks
 
+**What does a typical depth-two network learn if training runs forever?** For the balanced linear model trained on diagonal ones at fixed positive temperature, almost every invertible start of width $d\ge3$ fits the diagonal. Every singular value grows at the same speed $(d-1)/(2\beta)$, where $\beta$ is inverse temperature. The initial orthogonal polar factor determines the limiting direction through a convex minimization. At width three with a Gaussian start, the sixteen possible signed three-cycles have equal probability. [Proof and direction formula](docs/thermal-generic-spectrum.md) · [Training replay](examples/thermal_generic_spectrum.py)
+
 **Can you tell from the starting matrix whether training escapes?** For the balanced square linear network trained on diagonal ones at fixed positive temperature, the answer is yes at every depth and width of at least two. Training stays bounded exactly when independently changing row signs can make the initial product symmetric positive definite. Every other invertible product grows without bound. At depth two we identify all finite limits, including the exact temperature where one singular value vanishes. The proof credits Treviño’s higher-depth equilibrium and stable-dimension theorems. [Basin classification](docs/thermal-bounded-basins.md) · [Numerical replay](examples/thermal_bounded_basins.py)
 
-**Can a network grow forever while its training error stays positive?** At every width of at least three there are explicit full-rank starts where this happens. In one family a single singular value vanishes while all the others diverge. The proofs give the rates of growth and decay. The limiting loss for generic wider networks remains open. [Positive limiting loss](docs/thermal-wide-blocks.md) · [Singular escape at every width above two](docs/thermal-singular-escape.md)
+**Can a network grow forever while its training error stays positive?** At every width of at least three there are explicit full-rank starts where this happens. In one family a single singular value vanishes while all the others diverge. The proofs give the rates of growth and decay. A small rotation of one such starting matrix makes the perturbed trajectory travel arbitrarily far from the original one. Generic limiting loss at greater depths remains open. [Positive limiting loss](docs/thermal-wide-blocks.md) · [Singular escape at every width above two](docs/thermal-singular-escape.md) · [Perturbation theorem](docs/thermal-transverse.md)
 
 **What happens if training continues at a fixed positive temperature?** In the balanced two-by-two model trained on two diagonal ones, almost every invertible start eventually escapes to infinity while the training loss falls to zero. At depth two, both singular values grow linearly. At every greater depth, whichever unobserved entry started larger in absolute value eventually dominates the matrix and keeps its initial sign. The proofs give the growth rates and classify every invertible start at depth two. For wider networks we also give a limiting-direction corollary of prior results on gradient flows. [Depth two](docs/thermal-fixed-two.md) · [Greater depths](docs/thermal-fixed-deep.md) · [All-width corollary and sources](docs/thermal-global-escape.md)
 
@@ -62,6 +68,8 @@ The four-observations-per-row witnesses use exact rational arithmetic. The three
 
 ```sh
 python3 examples/four_observations_per_row.py
+python3 examples/universal_anchored_masks.py
+uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/sparse_paths.py
 uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/four_row_check.py
 uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/four_row_two_triples.py
 uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/four_row_three_triples.py
@@ -94,6 +102,8 @@ uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 pyth
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_bounded_basins.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_wide_blocks.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_singular_escape.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_generic_spectrum.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_transverse.py
 ```
 
 For a smaller first check, build and replay the proof of the prime-modulus classification.

@@ -41,8 +41,7 @@ Treviño obtained the full-rank critical point count and generic escape
 in the sense of unbounded supremum for depths greater than two. His
 §12.5 asks about the finite-temperature depth-two problem, including a
 possible transition at the rank boundary. Our result gives the bounded
-basins and all finite limits at this depth. The loss and rates on generic
-escaping higher-width trajectories remain separate questions. Width two
+basins and all finite limits at this depth. At depth two the [generic spectrum and direction theorem](thermal-generic-spectrum.md) gives the limiting loss and all singular speeds. Width two
 has critical manifolds and its own explicit solution.
 [Treviño, §12.5](https://arxiv.org/html/2610.05551v1#S12.SS5) ·
 [Width two](thermal-fixed-two.md)
