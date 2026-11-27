@@ -11,3 +11,5 @@ python3 examples/hadamard_matrices.py
 python3 examples/positive_completion.py
 python3 examples/anchored_pairs.py
 python3 examples/sparse_completion.py
+python3 examples/four_row_classifier.py
+python3 examples/four_observations_per_row.py

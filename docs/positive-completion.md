@@ -21,6 +21,10 @@ example, by normalizing each nonzero column to have coordinate sum one
 and taking the two endpoints of the resulting segment.
 [Kubjas and Metsälampi, Proposition 3.5](https://arxiv.org/html/2601.07658v1#S3.SS2)
 
+For four rows and arbitrary finite width, a separate classification gives
+17 minimal bad masks up to row permutations, with sharp maximum
+witness width ten. [Four-row classification](four-row-completion.md)
+
 ## Two witnesses
 
 For configuration 1, take the full columns $(2,1,1)$ and $(3,2,1)$.

@@ -18,7 +18,10 @@ of rank at most two.
 Thus three is the smallest maximum column size at which feasibility can fail.
 Membership in NP for arbitrary such masks remains open here. A separate
 reduction gives a uniform error gap with at most nineteen observations per row.
-[Additive error gap](sparse-completion-gap.md)
+A different exact reduction brings the row bound to four using observations
+in $\{1,2,3\}$ and allows zeros in completed entries.
+[Additive error gap](sparse-completion-gap.md) ·
+[Four observations per row](four-observations-per-row.md)
 
 ## The threshold below three
 

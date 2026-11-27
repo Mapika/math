@@ -47,8 +47,10 @@ $\mathrm{GL}_2(\mathbb R)$. Thus (2) applies almost surely to an absolutely
 continuous initialization, including independent Gaussian product entries at
 any fixed positive scale. Constants and admissible radii may depend on
 the initial product and depth. A [companion analysis](thermal-small-initialization.md) treats the subsequent
-small-initialization limit for generic deep-network rays. Long-time escape
-at fixed temperature remains open in general.
+small-initialization limit for generic deep-network rays. At fixed temperature,
+the physical flow has a full width-two classification at depth two and sharp
+escape rates for generic starts at greater depths.
+[Depth two](thermal-fixed-two.md) · [Greater depths](thermal-fixed-deep.md)
 
 ## The two-dimensional equation
 

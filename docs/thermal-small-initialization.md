@@ -158,8 +158,12 @@ for generic rays of either determinant sign. The temperature dependence
 comes from the distinct growth rates in the projected entropy metric.
 Exactly symmetric starts have $w=0$ and bypass the faster direction.
 This result addresses the sequential, generic-ray scaling question in
-MAIS Problem 1(c). The limits at comparable rates and fixed-temperature
-long-time escape are distinct questions. The 27 November 2026 prior-art
+MAIS Problem 1(c). The case where temperature and initialization tend
+to zero at comparable rates remains open here. Long-time physical training
+at fixed temperature is treated in a companion paper.
+[Fixed-temperature escape at greater depths](thermal-fixed-deep.md)
+
+The 27 November 2026 prior-art
 search covered the original issue, its submissions, Treviño's metastability
 question, entropy gradients near the rank boundary and constrained gradient
 flow. External review and priority remain open.
