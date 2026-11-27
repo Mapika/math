@@ -1,6 +1,14 @@
-# Modular Hadamard matrices
+# Matrix completion, deep linear networks and modular Hadamard matrices
 
-An AI-assisted collection of Lean 4 proofs about the orders at which modular Hadamard matrices exist. Each result below links to its formal statement and a human-readable proof. The [Lean source directory](Unsolved) contains the proofs and their supporting lemmas.
+Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The collection includes written proofs, Lean certificates and executable checks.
+
+## Matrix completion and deep linear networks
+
+**How hard is an exact fit with two nonnegative factors?** Suppose one column is completely observed and every other column gives just two values. Deciding whether two nonnegative factors fit the data is NP-complete, even when the observations are all 1 or 3 and a signed two-factor fit always exists. The proof encodes a graph-coloring problem and gives an explicit criterion for four rows. Lean checks the two inequalities used in the reduction. [Hardness proof and graph criterion](docs/anchored-pairs.md) · [Lean inequalities](Unsolved/Papers/AnchoredPairSeparation.lean) · [Four-row enumeration](examples/anchored_pairs.py)
+
+**Which missing values allow two nonnegative factors?** For a matrix with three rows and any finite number of columns, two configurations characterize when positive observations can force a negative entry in every real completion of rank at most two. On a three-by-four matrix, 3,886 of the 4,096 observation patterns always allow a nonnegative completion whenever a real one exists. The written proof covers every width. Lean certifies the seven-column counterexample. [Classification and proof](docs/positive-completion.md) · [Lean certificate](Unsolved/Papers/PositiveCompletionObstruction.lean) · [Exact enumeration](examples/positive_completion.py)
+
+**Which rank-one starts reach zero training loss?** Train a balanced two-by-two linear network using only the two diagonal entries, both targeted to one. At every depth of at least two, the written proof gives a necessary and sufficient condition on the starting singular vectors and the exact two missing entries at convergence. A numerical replay integrates the original layer equations at depths two, three and five. [Endpoint theorem and proof](docs/rank-one-flow.md) · [Numerical replay](examples/rank_one_flow.py)
 
 ## Two Hadamard questions
 
@@ -21,11 +29,17 @@ For moduli formed from any three of nine specified primes with arbitrary exponen
 
 ## Reproduce the results
 
-Install Elan and Python 3.10 or newer. From the repository root, the following commands download the pinned Mathlib cache, build the proofs, replay all project modules through Lean’s kernel checker, and check the integer matrices at orders 108, 252 and 1452.
+Install Elan and Python 3.10 or newer. From the repository root, the following commands download the pinned Mathlib cache, build the proofs, replay all project modules through Lean’s kernel checker, and check the integer matrices at orders 108, 252 and 1452, and run the exact three- and four-row completion checks.
 
 ```sh
 lake exe cache get
 bash scripts/check.sh
+```
+
+The separate gradient-flow experiment uses NumPy. With uv and Python 3.12, run the following from the repository root.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==1.26.4 python examples/rank_one_flow.py
 ```
 
 For a smaller first check, build and replay the proof of the prime-modulus classification.
