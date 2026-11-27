@@ -10,7 +10,7 @@ Kline’s Theorem E covers all sufficiently large multiples of four at modulus 1
 
 The final reduction has 64 remaining starting orders. Two catalogues provide modular matrices for all 64, and Lean verifies their coverage and the induction. The endpoint, `HadamardMod128.problem_ten`, states the result for integer matrices with entries $+1$ or $-1$. [Lean theorem](../Unsolved/Papers/HadamardMod128.lean) · [First catalogue](../Unsolved/Papers/HadamardMod128CensusExtra.lean) · [Second catalogue](../Unsolved/Papers/HadamardMod128CensusPairs.lean)
 
-On 27 November, Mapika/math publicly released the modulus-128 Lean proof at 12:34:57 UTC. At 14:01:24 UTC the same day, Yat Chun Daniel Li deposited a public record claiming the all-orders results at moduli 128 and 256. The record describes restricted proof and verification files. These timestamps establish the order of the two public records; the underlying order of discovery is unknown. [Mapika release](https://github.com/Mapika/math/releases/tag/v0.1.0) · [Li’s record](https://doi.org/10.5281/zenodo.24590879)
+On 27 November, Mapika/math first published the modulus-128 Lean proof at 12:34:57 UTC. At 14:01:24 UTC the same day, Yat Chun Daniel Li deposited a public record claiming the all-orders results at moduli 128 and 256. The record describes restricted proof and verification files. Later on 27 November this repository’s history was rewritten and its releases were republished, so the release page now shows the later republication time and the original timestamp can no longer be checked on GitHub. The underlying order of discovery is unknown. [Republished release](https://github.com/Mapika/math/releases/tag/v0.1.0) · [Li’s record](https://doi.org/10.5281/zenodo.24590879)
 
 ## Kuperberg’s Conjecture 5.1
 
