@@ -4,6 +4,10 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 ## Matrix completion
 
+**Can a few integer observations force an irrational answer?** Yes. There are matrices whose observed entries are all 1s and 2s and whose unique real rank-two completion is strictly positive. One missing corner has arbitrarily large algebraic degree. Ferudun previously derived the generic bordered-cycle equation. The proof gives an explicit binary family with a unique real solution. [Construction and proof](docs/binary-completion-degree.md) · [Ferudun’s paper](https://eulersolve.org/papers/owr-13346-003/)
+
+**What if one column is almost complete?** If one column has at least one positive observation and at most a fixed number of missing entries, deciding whether nonnegative rational observations admit a nonnegative real completion of rank at most two is NP-complete. The other columns can have arbitrary observation patterns. When the distinguished column is complete, every feasible instance has a polynomial-size rational witness. [Proof and encoding](docs/almost-complete-column.md) · [Exact checks](examples/almost_complete_column.py)
+
 **How hard is it to recognize a pattern that works for every data set?** Suppose one column is fully observed and every other column observes a pair of rows. Recognizing patterns where every positive assignment admits a nonnegative rank-two fit is complete for the second level $\Pi_2^{\mathrm P}$ of the polynomial hierarchy. This also holds with no repeated pair. Equivalently, it is that hard to recognize simple graphs for which every orientation admits a partition into two acyclic vertex sets, even at maximum degree twelve. [Theorem and proof](docs/universal-anchored-masks.md) · [Exact checks](examples/universal_anchored_masks.py)
 
 **When is sparse rank-two completion tractable?** For positive rational data, an exact algorithm reduces the work to a graph whose size is linear in the number of independent cycles. If no two vertices of degree at least three are adjacent after pruning leaves, every positive assignment admits a strictly positive rank-two fit. [Path reductions and running time](docs/sparse-paths.md) · [Exact solver](examples/sparse_paths.py)
@@ -17,6 +21,10 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 **Which missing values allow two nonnegative factors?** For a matrix with three rows and any finite number of columns, two configurations characterize when positive observations can force a negative entry in every real completion of rank at most two. On a three-by-four matrix, 3,886 of the 4,096 observation patterns always allow a nonnegative completion whenever a real one exists. The written proof covers every width. Lean certifies the seven-column counterexample. [Classification and proof](docs/positive-completion.md) · [Lean certificate](Unsolved/Papers/PositiveCompletionObstruction.lean) · [Exact enumeration](examples/positive_completion.py)
 
 ## Deep linear networks
+
+**Can we predict which initial matrices give equal singular speeds?** At depth two there is an exact test. Split the rows of $I+Q$ and $I-Q$ into two bases, where $Q$ is the initial orthogonal polar factor. Whenever a split exists, the initial polar factor also determines the limiting direction. In certain width-four examples the observed diagonal fits to $o(1/t)$, yet the singular speeds converge more slowly than every inverse power of training time. [Theorem and example](docs/thermal-polar-faces.md) · [Exact certificates](examples/thermal_polar_certificates.py) · [Endpoint computation](examples/thermal_polar_endpoints.py)
+
+**What does the rank of a deeper network tell us?** At depth greater than two, suppose every coordinate occurs in a nonzero row or column of the limiting direction of an escaping network. Then every observed diagonal entry converges to its target and the limiting direction loses at most one rank. This applies to every escaping circulant network. Odd-width examples attain the bound even though all their unscaled singular values grow. [Depth and rank theorem](docs/thermal-deep-profiles.md) · [Training replay](examples/thermal_deep_profiles.py)
 
 **What does a typical depth-two network learn if training runs forever?** For the balanced linear model trained on diagonal ones at fixed positive temperature, almost every invertible start of width $d\ge3$ fits the diagonal. Every singular value grows at the same speed $(d-1)/(2\beta)$, where $\beta$ is inverse temperature. The initial orthogonal polar factor determines the limiting direction through a convex minimization. At width three with a Gaussian start, the sixteen possible signed three-cycles have equal probability. [Proof and direction formula](docs/thermal-generic-spectrum.md) · [Training replay](examples/thermal_generic_spectrum.py)
 
@@ -66,6 +74,12 @@ To check just the sparse-completion results with the Python standard library, ru
 
 To classify a four-row pattern, pass one integer per column to `python3 examples/four_row_classifier.py`. Set bit 0 for the first row through bit 3 for the fourth. For example, `python3 examples/four_row_classifier.py 7 11 13 14` returns `bad` for the four-by-four pattern with its diagonal missing. Running it without arguments checks the full catalogue.
 
+To check the almost-complete-column decision examples and the binary bordered cycles, run
+
+```sh
+uv run --no-project --python 3.12 --with sympy==1.14.0 --with z3-solver==5.4.1.0 python examples/almost_complete_column.py
+```
+
 The four-observations-per-row witnesses use exact rational arithmetic. The three additional four-row checks use Z3 to test real feasibility of the obstruction examples.
 
 ```sh
@@ -106,6 +120,9 @@ uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 pyth
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_singular_escape.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_generic_spectrum.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_transverse.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_deep_profiles.py
+uv run --no-project --python 3.12 --with sympy==1.14.0 --with z3-solver==5.4.1.0 python examples/thermal_polar_certificates.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 --with sympy==1.14.0 --with z3-solver==5.4.1.0 python examples/thermal_polar_endpoints.py
 ```
 
 For a smaller first check, build and replay the proof of the prime-modulus classification.
