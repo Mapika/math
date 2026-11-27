@@ -4,6 +4,8 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 ## Matrix completion and deep linear networks
 
+**How many observations per column make a nonnegative rank-two fit hard?** If all observations are positive and each column has at most two, a positive completion of rank at most two always exists. Allowing three makes exact feasibility NP-hard, even with only the values 1 and 3, at most five observations per row, and a guaranteed signed rank-two fit. A second reduction with at most nineteen observations per row gives a uniform error gap. It is NP-hard to distinguish an exact positive fit from data for which every pair of nonnegative factors of inner dimension two misses some observed entry by more than 0.01. Both reductions have written proofs. The Python example checks small witnesses and the arithmetic behind the gap using exact fractions. [Two-versus-three threshold](docs/sparse-completion.md) · [Error-gap proof](docs/sparse-completion-gap.md) · [Exact checks](examples/sparse_completion.py)
+
 **How hard is an exact fit with two nonnegative factors?** Suppose one column is completely observed and every other column gives just two values. Deciding whether two nonnegative factors fit the data is NP-complete, even when the observations are all 1 or 3 and a signed two-factor fit always exists. The proof encodes a graph-coloring problem and gives an explicit criterion for four rows. Lean checks the two inequalities used in the reduction. [Hardness proof and graph criterion](docs/anchored-pairs.md) · [Lean inequalities](Unsolved/Papers/AnchoredPairSeparation.lean) · [Four-row enumeration](examples/anchored_pairs.py)
 
 **Which missing values allow two nonnegative factors?** For a matrix with three rows and any finite number of columns, two configurations characterize when positive observations can force a negative entry in every real completion of rank at most two. On a three-by-four matrix, 3,886 of the 4,096 observation patterns always allow a nonnegative completion whenever a real one exists. The written proof covers every width. Lean certifies the seven-column counterexample. [Classification and proof](docs/positive-completion.md) · [Lean certificate](Unsolved/Papers/PositiveCompletionObstruction.lean) · [Exact enumeration](examples/positive_completion.py)
@@ -29,12 +31,14 @@ For moduli formed from any three of nine specified primes with arbitrary exponen
 
 ## Reproduce the results
 
-Install Elan and Python 3.10 or newer. From the repository root, the following commands download the pinned Mathlib cache, build the proofs, replay all project modules through Lean’s kernel checker, and check the integer matrices at orders 108, 252 and 1452, and run the exact three- and four-row completion checks.
+Install Elan and Python 3.10 or newer. From the repository root, the following commands download the pinned Mathlib cache, build the proofs, replay all project modules through Lean’s kernel checker, check the integer matrices at orders 108, 252 and 1452, and run the exact matrix-completion examples.
 
 ```sh
 lake exe cache get
 bash scripts/check.sh
 ```
+
+To check just the sparse-completion results with the Python standard library, run `python3 examples/sparse_completion.py`.
 
 The separate gradient-flow experiment uses NumPy. With uv and Python 3.12, run the following from the repository root.
 
