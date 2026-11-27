@@ -1,8 +1,8 @@
 # Modular Hadamard matrices
 
-An AI-assisted collection of Lean 4 proofs for published questions in combinatorics and number theory. Each result below links to its formal statement and a human-readable proof. The [Lean source directory](Unsolved) contains the proofs and their supporting lemmas.
+An AI-assisted collection of Lean 4 proofs about the orders at which modular Hadamard matrices exist. Each result below links to its formal statement and a human-readable proof. The [Lean source directory](Unsolved) contains the proofs and their supporting lemmas.
 
-## Two named questions
+## Two Hadamard questions
 
 An $m$-modular Hadamard matrix of order $n$ is a square matrix $H$ of signs such that $HH^{\mathsf T}\equiv nI\pmod m$. Equivalently, the inner product of any two distinct rows is divisible by $m$.
 
@@ -11,7 +11,7 @@ An $m$-modular Hadamard matrix of order $n$ is a square matrix $H$ of signs such
 | Kuperberg’s Conjecture 5.1 | Fix an odd prime $p$. For every sufficiently large $n$, a $p$-modular Hadamard matrix exists exactly when $n$ is even or a square modulo $p$. | [Prime-modulus classification](Unsolved/Papers/HadamardPrimeAsymptotic.lean) |
 | Hadamard survey, Problem 10 | A 128-modular Hadamard matrix exists at **every** positive order divisible by four. | [Modulus 128](Unsolved/Papers/HadamardMod128.lean) |
 
-Both statements have complete Lean proofs. The proof guide gives the constructions and credits earlier results. [Proof guide](docs/proofs.md) · [Kuperberg’s paper](https://arxiv.org/abs/1409.0148) · [Hadamard survey](https://arxiv.org/html/2610.27175v2#S5.SS4)
+Both statements have complete Lean proofs. The proof guide gives the constructions and their relationship to earlier work. [Proof guide](docs/proofs.md) · [Kuperberg’s paper](https://arxiv.org/abs/1409.0148) · [Hadamard survey](https://arxiv.org/html/2610.27175v2#S5.SS4)
 
 ## Existence at arbitrary moduli
 
