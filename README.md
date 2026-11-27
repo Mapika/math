@@ -6,13 +6,17 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 **When can four rows of positive observations be filled without negative entries?** For four rows and any number of columns, 17 minimal observation patterns characterize failure. If no selection of whole columns has one of those patterns, every positive data set that fits a real matrix of rank at most two also fits a nonnegative one of rank at most two. If a pattern permits failure, at most ten whole columns suffice to demonstrate it. Ten is sharp. The proof treats all column counts, and the accompanying program classifies any supplied pattern. [Four-row theorem](docs/four-row-completion.md) · [Classifier](examples/four_row_classifier.py) · [Original question](https://doi.org/10.1016/j.laa.2026.04.032)
 
-**How many observations per column make a nonnegative rank-two fit hard?** If all observations are positive and each column has at most two, a positive completion of rank at most two always exists. Allowing three makes exact feasibility NP-hard, even with only the values 1 and 3, at most five observations per row, and a guaranteed signed rank-two fit. With the values 1, 2 and 3, four observations per row already suffice for hardness. These instances force some missing entries to zero. A separate reduction with at most nineteen observations per row gives a uniform error gap. It is NP-hard to distinguish an exact positive fit from data for which every pair of nonnegative factors of inner dimension two misses some observed entry by more than 0.01. The reductions have written proofs. The Python example checks small witnesses and the arithmetic behind the gap using exact fractions. [Two-versus-three threshold](docs/sparse-completion.md) · [Four-per-row proof](docs/four-observations-per-row.md) · [Error-gap proof](docs/sparse-completion-gap.md) · [Exact checks](examples/sparse_completion.py)
+**How many observations per column make a nonnegative rank-two fit hard?** If all observations are positive and each column has at most two, a positive completion of rank at most two always exists. Allowing three makes exact feasibility NP-hard, even with only the values 1 and 3, at most five observations per row, and a guaranteed signed rank-two fit. With the values 1, 2 and 3, four observations per row already suffice for hardness. These instances force some missing entries to zero. A two-value reduction at the same degree bounds uses 1 and the golden ratio. A separate reduction with at most nineteen observations per row gives a uniform error gap. It is NP-hard to distinguish an exact positive fit from data for which every pair of nonnegative factors of inner dimension two misses some observed entry by more than 0.01. The reductions have written proofs. The Python example checks small witnesses and the arithmetic behind the gap using exact fractions. [Two-versus-three threshold](docs/sparse-completion.md) · [Four-per-row proof](docs/four-observations-per-row.md) · [Golden-ratio proof](docs/two-observation-values.md) · [Error-gap proof](docs/sparse-completion-gap.md) · [Exact checks](examples/sparse_completion.py)
 
 **How hard is an exact fit with two nonnegative factors?** Suppose one column is completely observed and every other column gives just two values. Deciding whether two nonnegative factors fit the data is NP-complete, even when the observations are all 1 or 3 and a signed two-factor fit always exists. The proof encodes a graph-coloring problem and gives an explicit criterion for four rows. Lean checks the two inequalities used in the reduction. [Hardness proof and graph criterion](docs/anchored-pairs.md) · [Lean inequalities](Unsolved/Papers/AnchoredPairSeparation.lean) · [Four-row enumeration](examples/anchored_pairs.py)
 
 **Which missing values allow two nonnegative factors?** For a matrix with three rows and any finite number of columns, two configurations characterize when positive observations can force a negative entry in every real completion of rank at most two. On a three-by-four matrix, 3,886 of the 4,096 observation patterns always allow a nonnegative completion whenever a real one exists. The written proof covers every width. Lean certifies the seven-column counterexample. [Classification and proof](docs/positive-completion.md) · [Lean certificate](Unsolved/Papers/PositiveCompletionObstruction.lean) · [Exact enumeration](examples/positive_completion.py)
 
 ## Deep linear networks
+
+**Can you tell from the starting matrix whether training escapes?** For the balanced square linear network trained on diagonal ones at fixed positive temperature, the answer is yes at every depth and width of at least two. Training stays bounded exactly when independently changing row signs can make the initial product symmetric positive definite. Every other invertible product grows without bound. At depth two we identify all finite limits, including the exact temperature where one singular value vanishes. The proof credits Treviño’s higher-depth equilibrium and stable-dimension theorems. [Basin classification](docs/thermal-bounded-basins.md) · [Numerical replay](examples/thermal_bounded_basins.py)
+
+**Can a network grow forever while its training error stays positive?** At every width of at least three there are explicit full-rank starts where this happens. In one family a single singular value vanishes while all the others diverge. The proofs give the rates of growth and decay. The limiting loss for generic wider networks remains open. [Positive limiting loss](docs/thermal-wide-blocks.md) · [Singular escape at every width above two](docs/thermal-singular-escape.md)
 
 **What happens if training continues at a fixed positive temperature?** In the balanced two-by-two model trained on two diagonal ones, almost every invertible start eventually escapes to infinity while the training loss falls to zero. At depth two, both singular values grow linearly. At every greater depth, whichever unobserved entry started larger in absolute value eventually dominates the matrix and keeps its initial sign. The proofs give the growth rates and classify every invertible start at depth two. For wider networks we also give a limiting-direction corollary of prior results on gradient flows. [Depth two](docs/thermal-fixed-two.md) · [Greater depths](docs/thermal-fixed-deep.md) · [All-width corollary and sources](docs/thermal-global-escape.md)
 
@@ -63,6 +67,12 @@ uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/four
 uv run --no-project --python 3.12 --with z3-solver==5.4.1.0 python examples/four_row_three_triples.py
 ```
 
+The two-value reduction uses exact arithmetic in the quadratic number field containing the golden ratio.
+
+```sh
+uv run --no-project --python 3.12 --with sympy==1.14.0 python examples/two_observation_values.py
+```
+
 The network experiments run separately. The first two integrate the balanced layer equations or compare the endpoint laws to Gaussian draws. The last two check the deeper-network limit and its error distribution. With uv and Python 3.12, run these commands from the repository root.
 
 ```sh
@@ -81,6 +91,9 @@ uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 pyth
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_scaled_rotations.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_fixed_two.py
 uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_fixed_deep.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_bounded_basins.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_wide_blocks.py
+uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.15.3 python examples/thermal_singular_escape.py
 ```
 
 For a smaller first check, build and replay the proof of the prime-modulus classification.

@@ -117,9 +117,10 @@ uses these facts to encode hypergraph bicoloring. An existing rank-two
 PSD completion hardness result requires Gram vectors of unit length.
 No earlier statement with the degree bounds, positive alphabet and
 unconditional signed feasibility above was located. Historical priority
-remains unverified. The three-observations-per-row case, the two-value
-alphabet at these degree bounds, and a uniform error gap remain open
-for this construction.
+remains unverified. A later construction attains the same degree bounds
+with the two observation values one and the golden ratio. Row degree three,
+a two-value rational alphabet at degree four, and a uniform error gap
+at degree four remain open here. [Two observation values](two-observation-values.md)
 [Kubjas and Metsälampi](https://doi.org/10.1016/j.laa.2026.04.032) ·
 [PSD completion hardness](https://arxiv.org/abs/1203.6602)
 

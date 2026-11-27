@@ -22,6 +22,8 @@ finite spherical length on every escaping orbit and converges to a single
 unit matrix of zero diagonal. The balanced layer lift below transfers both
 results to the product. An alternative proof of divergence uses Kurdyka's
 gradient inequality directly. Width two admits explicit rates and directions.
+An exact initial condition for boundedness is now available in all widths
+and depths covered here. [Bounded basin classification](thermal-bounded-basins.md)
 [Do, Jentzen and Kuckuck, Theorem 1.1](https://arxiv.org/pdf/2610.29211v1#page=3) ·
 [Kurdyka, Theorem 1](https://doi.org/10.5802/aif.1638) ·
 [Width-two rates and directions](thermal-fixed-deep.md)

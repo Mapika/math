@@ -13,6 +13,8 @@ $$
 Here $\|W\|_*$ is the sum of the two singular values and
 $E=(x-1)^2+y^2$. All results below concern physical time $t\to\infty$
 at this fixed temperature. Attach a subscript $0$ to initial quantities.
+The bounded basins at depth two have also been classified for every width
+$d\ge3$. [Higher-width basin classification](thermal-bounded-basins.md)
 
 **Classification.** Every invertible initial product exists and stays
 invertible at all finite positive times. Its norm tends to infinity
