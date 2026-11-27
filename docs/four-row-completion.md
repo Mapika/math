@@ -8,7 +8,7 @@ strictly positive assignment that has a real completion of rank at most two
 also has an entrywise nonnegative completion of rank at most two. For
 nonnegative matrices of ordinary rank at most two, this also gives a
 factorization of inner dimension two with nonnegative factors.
-[Kubjas and Metsälampi, Proposition 3.5 and Question 2](https://doi.org/10.1016/j.laa.2026.04.032)
+[Proposition 3.5, p. 91](https://aaltodoc.aalto.fi/server/api/core/bitstreams/29ad6e22-50ce-4e4d-8fb6-c021712a3416/content#page=11) · [Published §6, Question 2, p. 112](https://aaltodoc.aalto.fi/server/api/core/bitstreams/29ad6e22-50ce-4e4d-8fb6-c021712a3416/content#page=32)
 
 **Theorem.** The table below decides goodness for every four-row mask. On
 each good mask, every eligible assignment even admits an entrywise strictly

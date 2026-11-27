@@ -32,8 +32,10 @@ preprint results, and searches for equivalent zero-temperature, fixed-scale
 and invariant-subspace basin statements. Chen, Kotwal and Menon already
 state that the limit exists for every initialization. Treviño proves the
 local attraction of fitted full-rank matrices and excludes reaching a
-fitted rank-one matrix from an invertible start. His exact constructions
-and the results of Shin and Yun treat particular invariant families. Bah
+fitted rank-one matrix from an invertible start. His exact constructions include symmetric and equal-diagonal families.
+Shin and Yun’s Proposition 4.1 gives the ordinary depth-two dynamics for
+general nondegenerate initial factor rows; their Theorem 3.3 and Corollary
+3.4 impose structure for the greater-depth rank law. [Shin and Yun](https://arxiv.org/html/2603.04703v1#S4.SS1) Bah
 et al. study dense linear regression and almost-everywhere initialization
 in the space of layer factors. Their depth-dependent rank-stratum result
 does not identify these basins for partially observed products with balanced

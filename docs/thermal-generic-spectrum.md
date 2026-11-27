@@ -272,7 +272,7 @@ this convex calculation to the asymptotic physical training dynamics.
 Searches on 27 November 2026 covered these formulations, current primary
 papers and their revisions, and the MAIS issue and all-state submissions.
 External peer review and historical priority remain unconfirmed.
-[Original question](https://github.com/Math-for-AI-Safety/MAIS/issues/32) ·
+[Wider questions, §§12.4–12.5](https://arxiv.org/html/2610.05551v1#S12.SS4) · [Earlier width-two proposal](https://github.com/Math-for-AI-Safety/MAIS/issues/32) ·
 [Bounded basins](thermal-bounded-basins.md) · [Convex optimization on group orbits](https://arxiv.org/abs/1910.12375)
 
 ## Numerical comparison

@@ -11,6 +11,12 @@ Seberry and Zuo, together with the even point multiplicities used before their
 Theorem 7. A basis identifies the additive group of the quadratic field with
 two copies of the prime field. Both four-block Paley constructions and their
 product with the T-functions are formalized. See `docs/all-moduli.md`.
+
+Kline’s Theorems F–H (21 November 2026) give special moduli and
+progressions, including a modulus-dependent power of two for every
+modulus. The present uniform divisor-four result uses the published
+finite-field input below.
+https://doi.org/10.5281/zenodo.24421216
 -/
 
 namespace HadamardAllModuli

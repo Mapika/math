@@ -2,6 +2,8 @@
 
 **Theorem.** For every positive integer $M$ there is $B(M)$ such that every $n\ge B(M)$ divisible by four admits a sign matrix $H$ with $HH^T\equiv nI\pmod M$. For $4\mid M$, this describes the whole order spectrum above the threshold. The result is asymptotic in $n$, with the modulus fixed throughout.
 
+Kline’s Theorem G proves large-order existence with a modulus-dependent power of two dividing the order. Theorems C, E and F already give divisibility by four for odd primes, powers of two and certain composites; Theorem H covers additional residue classes. Here the divisor four works for every fixed modulus, using the published Xia–Xia–Seberry–Zuo theorem described below. The separate divisor-eight theorem is fully formalized for every fixed modulus. [Kline’s archived paper](https://doi.org/10.5281/zenodo.24421216) · [Lean proof for multiples of eight](../Unsolved/Papers/HadamardEightAsymptotic.lean)
+
 The ordinary-matrix input has a separate conclusion. For every $D>0$ and every integer $z$, there are arbitrarily large ordinary Hadamard matrices of order $4j$ with $j\equiv z\pmod D$. The construction takes primes in a fixed reduced residue class and applies a fixed affine transformation to their orders. Egan et al.'s Problem 12 asks for ordinary matrices at **every** member of one infinite arithmetic progression. That question remains open. [Egan et al., §5.5, Problem 12](https://arxiv.org/html/2610.27175v2#S5.SS5)
 
 ## Square-order multipliers
@@ -15,6 +17,8 @@ $$
 Here multiplication is convolution and the involution sends $[x]$ to $[-x]$.
 
 This is the square-order T-matrix theorem of Xia, Xia, Seberry and Zuo. The required development over this particular abelian group follows directly from their Theorem 6 and the even point multiplicities in the paragraph before Theorem 7. Their four subsets $D_i\subset G$ each have size $q(q-1)/2$. Each nonzero difference occurs $q(q-2)$ times in total. Put $a_i=1-2\mathbf1_{D_i}$. Their total periodic autocorrelation at a nonzero shift is $4q^2-8q(q-1)+4q(q-2)=0$. At zero it is $4q^2$. At each point, even membership makes the four signs a row or a negated row of the symmetric Sylvester matrix $H_4$. Thus $T=H_4 a/4$ has exactly one entry $\pm1$ there, and $H_4H_4^T=4I$ divides the summed autocorrelation by four. This derivation uses the additive group of the field, which generally is noncyclic. [Xia et al., *A new method for constructing T-matrices*, §§4–5, Theorems 6–7](https://documents.uow.edu.au/~jennie/WEBPDF/2005_11.pdf)
+
+For the smallest prime $q=3$, the source parameter $m=(q-3)/8$ is zero, which is permitted. Choosing a field basis identifies the additive group with $(\mathbb Z/q\mathbb Z)^2$. Its ordered difference count is exactly the shift count in the Lean hypothesis. [Xia et al., printed p. 77](https://ajc.maths.uq.edu.au/pdf/32/ajc_v32_p061.pdf#page=17)
 
 The same prime-power family of T-matrices already appears in the earlier work of Xia and Xia. We use the later difference-set formulation because it also gives the additive coordinates and pointwise parity in the formal hypothesis. [Xia and Xia, 1999](https://doi.org/10.1002/%28SICI%291520-6610%281999%297%3A4%3C269%3A%3AAID-JCD4%3E3.0.CO%3B2-L)
 

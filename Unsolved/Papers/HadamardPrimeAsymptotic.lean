@@ -13,6 +13,11 @@ determinant condition is sufficient at every sufficiently large order.
 The pinned upstream library contains no declaration of this modular
 conjecture. The final theorem uses integer sign matrices and an
 entrywise integer Gram congruence, as in the paper.
+
+Kline’s Theorem D (21 November 2026) covers the odd primes outside one
+modulo eight, with zero counted as a square. The all-prime theorem below
+also covers the remaining class.
+https://doi.org/10.5281/zenodo.24421216
 -/
 
 namespace HadamardPrimeAsymptotic

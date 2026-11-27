@@ -12,6 +12,11 @@ at each positive order divisible by four (https://arxiv.org/html/2610.27175v2#S5
 The finite reduction previously used ordinary Hadamard existence at 64
 orders. The two catalogues here supply explicit witnesses at all 64. The
 integer congruence below follows the survey directly. See `docs/proofs.md`.
+
+Kline’s Theorem E (21 November 2026) gives every sufficiently large
+multiple of four at modulus 128. The theorem below also covers the
+finite range.
+https://doi.org/10.5281/zenodo.24421216
 -/
 
 namespace HadamardMod128

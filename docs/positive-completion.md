@@ -133,7 +133,7 @@ these results already give the positive classification for three columns.
 The seven-column obstruction and the proof at arbitrary width go beyond
 that case. [Kubjas and Metsälampi, Remark 3.8](https://aaltodoc.aalto.fi/server/api/core/bitstreams/29ad6e22-50ce-4e4d-8fb6-c021712a3416/content#page=11)
 
-The published paper asks about strictly positive observations in Section 6, Question 2.
+The published paper asks about strictly positive observations in §6, Question 2 (printed p. 112). Table 1, row 2 (p. 85), answers a different question by giving a counterexample to the unrestricted implication. [Published Table 1](https://aaltodoc.aalto.fi/server/api/core/bitstreams/29ad6e22-50ce-4e4d-8fb6-c021712a3416/content#page=5)
 Our result treats the three-row, rank-at-most-two case at every finite
 width. We found no published statement of this classification.
 [Published Question 2, PDF p. 32](https://aaltodoc.aalto.fi/server/api/core/bitstreams/29ad6e22-50ce-4e4d-8fb6-c021712a3416/content#page=32) ·
