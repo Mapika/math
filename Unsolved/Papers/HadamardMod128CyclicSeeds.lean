@@ -1,0 +1,35 @@
+import Unsolved.Papers.HadamardMaskCheck
+
+/-!
+# Two cyclic seeds at modulus 128
+
+The finite words used in the 128-modular proof encode unions of
+multiplicative orbits. Here the four negative sets are given as plain
+bit masks, so the kernel can recheck every cyclic shift directly.
+-/
+
+namespace HadamardMod128CyclicSeeds
+open HadamardModular
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem order2676 : HasMH 128 2676 :=
+  HadamardMaskCheck.of_masks (n:=669)
+    0x1fe6b77f6d9f7dfcb25f2edbefafff5f7db74fa4d3fbef9b6feed67fa6baddb5becd249edbe7f24da4fa697797fd66bf79bef3e9b4b37ba632ef6696cbe7becf7eb35ff4f74b2f92d927f3edbc9259bed6ddaeb2
+    0x900800020820104804124104000800000904924000024900120804904024800124920000804924904920820020900824104124904804904100920100800100104800900904024024804124124824120024104
+    0xdb6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6df6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db65b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6da
+    0x59f4bec966ba6974de5f36f74f659ad92dbb5dffd6db2fdfc93f9e5db5f27da4977df6b2d9acffefbcdb79a6927bbdbeed34d7ffb4fe5db5f3c9ff934bedb74935dadbfdbbdf67d66de5f37d7efaef7fb2fd3de
+    (by decide +kernel)
+
+theorem order3004 : HasMH 128 3004 :=
+  HadamardMaskCheck.of_masks (n:=751)
+    0x7f630745d4095d14b88da24297b60770b0c4a5e9bef87d83e5ac9b949d32eb456a5170198db3f0c3de48ae8946feda2b7fe385771a5bc707f4b9a91cce56bbdf4d99a959348980e6167197a523030d4575e9422ce21d0883922ea2e0cefc
+    0x4af73d45b46efc0431eb9706315eb7c5f89400203d907acaf4f88965159c5e9cc037789cd9ffbce394786cb8c9234e72448715b69ba9c70dfd993f1fcc8a395a09a8b093556f415e893e4c0aa14f03e7f8884169db6ce43b122dfaa0de52
+    0x379ffabf7bffa3fbdf777dfdffebf8bf4fffffdfcb6fc77d9b7776fffbeff5fffffebff77e4c6ffe7bffdb77ffdff5ddbf7cfbede5f7b8fbcfe7d6e3b3fdc6f5fe775ffffbf6ffbdffefffffdefdfefaaf77ffd73df7fffeedf35fff37be
+    0x539fba3fbafebd275ffbffadfd5bf5c57ad7785b7bb35bfefef761eddfccd4bef1b6fafc5cdc3de255ff5939fd1f7ef187d57fe78df5bc7bffcff7b3f6f99bfcfd24defb5beed37dbbaf6deb9cffffffbf446be97fe5ff7fe6a75bbe3f36
+    (by decide +kernel)
+
+#print axioms order2676
+#print axioms order3004
+
+end HadamardMod128CyclicSeeds
