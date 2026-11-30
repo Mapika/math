@@ -4,7 +4,7 @@ Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The co
 
 ## Open-problem proofs
 
-The research collection includes Boyd’s Shallit nonrecurrence question and two floor-sequence proposals, the Chen–Lin direction-flip threshold for tournament paths, and an infinite family at binary weight fifteen. Each entry links the original question, the proof and its checks. [Research index](research/README.md)
+The research collection includes Boyd’s Shallit nonrecurrence question and two floor-sequence proposals, the Chen–Lin direction-flip threshold for tournament paths, an infinite family at binary weight fifteen, and Ehrhart positivity for generalized snake posets. Each entry links the original question, the proof and its checks. [Research index](research/README.md)
 
 ## Matrix completion
 
