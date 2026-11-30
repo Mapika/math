@@ -1,5 +1,7 @@
 # Every sufficiently large multiple of four at every fixed modulus
 
+The finite-field input in this derivation has since been proved in Lean. The combined theorem establishes existence at all sufficiently large multiples of four for every fixed modulus. [Combined theorem](../Unsolved/Papers/HadamardAllModuliUnconditional.lean) · [Proof of the finite-field input](../search/Wiki2/xia_difference_sets_blueprint.md)
+
 **Theorem.** For every positive integer $M$ there is $B(M)$ such that every $n\ge B(M)$ divisible by four admits a sign matrix $H$ with $HH^T\equiv nI\pmod M$. For $4\mid M$, this describes the whole order spectrum above the threshold. The result is asymptotic in $n$, with the modulus fixed throughout.
 
 Kline’s Theorem G proves large-order existence with a modulus-dependent power of two dividing the order. Theorems C, E and F already give divisibility by four for odd primes, powers of two and certain composites; Theorem H covers additional residue classes. Here the divisor four works for every fixed modulus, using the published Xia–Xia–Seberry–Zuo theorem described below. The separate divisor-eight theorem is fully formalized for every fixed modulus. [Kline’s archived paper](https://doi.org/10.5281/zenodo.24421216) · [Lean proof for multiples of eight](../Unsolved/Papers/HadamardEightAsymptotic.lean)
