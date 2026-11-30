@@ -1,6 +1,10 @@
-# Matrix completion, deep linear networks and modular Hadamard matrices
+# Mathematical research by Mapika
 
 Mathematical research by Mark Marosi and GPT, a human–AI collaboration. The collection includes written proofs, Lean certificates and executable checks.
+
+## Open-problem proofs
+
+The research collection includes Boyd’s Shallit nonrecurrence question and two floor-sequence proposals, the Chen–Lin direction-flip threshold for tournament paths, and an infinite family at binary weight fifteen. Each entry links the original question, the proof and its checks. [Research index](research/README.md)
 
 ## Matrix completion
 

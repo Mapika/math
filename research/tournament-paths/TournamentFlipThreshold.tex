@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{unsolved}
+\title{The exact direction-flip threshold for paths in tournaments}
+\author{\projectauthor}
+\date{November 28, 2026}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\maketitle
+\status{NEW}{Proposed resolution of Chen and Lin's Problem 6.2. The search in Section~1 found no earlier determination of the value. Priority and external verification are unconfirmed.}
+\begin{abstract}
+Let \(f(k)\) be the largest integer \(m\le k\) for which every oriented path of length \(k\) with fewer than \(m\) changes of direction is tournament anti-Sidorenko. We prove that \(f(k)/k\) converges to \(1/2-2/\pi^2\). For the lower bound we find a quadratic norm for the two operators corresponding to continuation and reversal. A dilation reduces the two norm inequalities to three-dimensional matrices, whose minors have exact polynomial sign certificates. A perturbed carousel and a path consisting of a directed prefix and an alternating suffix give the matching upper bound.
+\end{abstract}
+
+\section{Problem statement}
+A finite tournament \(G\) has exactly one arc on each unordered pair of distinct vertices and no loops. For an oriented path \(P\) of \(k\) arcs, write
+\(t(P,G)=|\operatorname{Hom}(P,G)|/|V(G)|^{k+1}\), counting all arc-preserving maps.
+A path is tournament anti-Sidorenko when \(t(P,G)\le2^{-k}\) for every finite nonempty \(G\).
+A direction flip is a change of sign between successive arcs when traversing the path.
+Chen and Lin~\cite{chen} ask in Problem~6.2 for the exact value of \(\liminf_{k\to\infty} f(k)/k\), with the strict flip-count convention in the abstract.
+
+\paragraph{Prior work and status.}
+Sah, Sawhney and Zhao~\cite{sah} settled the consistently directed case. Chen and Lin~\cite{chen} proved that \(k\ge1665r+1454\) suffices for paths with \(r\) flips. We use the signed-kernel norm estimate of Grzesik, Il'kovi\v c, Kielak and Kr\'a\v l~\cite{grzesik} as stated in \cite[Theorem~2.7]{chen}, and Chen and Lin's expansion over even intervals. Ma and Zhang~\cite{ma} proved convergence in Question~6.1 and obtained an upper bound of \(9/19\). Searches of the preprint literature, Zenodo, GitHub repositories and public proof submissions on November 28, 2026 located their convergence result and no matching formula for Problem~6.2.
+
+\section{Main result}
+\begin{theorem}\label{th:flip}
+The strict threshold for finite tournaments satisfies
+\[
+ \lim_{k\to\infty}\frac{f(k)}k=\frac{1}{2}-\frac{2}{\pi^2}.
+\]
+\end{theorem}
+We prove the liminf and limsup inequalities separately. The lower bound holds uniformly when the host tournament changes with the path length.
+
+\section{Transfers and a common quadratic norm}
+A tournament kernel \(W\) on the unit interval with Lebesgue measure takes values in \([0,1]\) and satisfies \(W(x,y)+W(y,x)=1\) almost everywhere. On real \(L^2\), use the same symbol for its integral operator. Let \(Jf=\ip{1}{f}1\), \(B=2W-J\), \(a=4/\pi^2\), \(v=B1\), and \(d=\|v\|^2\). We have \(B^*=-B\), \(\|B\|^2\le a\), and \(0\le d\le1/3\). Indeed \(d=4\int(W1)^2-1\), and each of three independent sampled vertices has probability \(\int(W1)^2\) of being the source of the resulting oriented triangle. At most one can be a source.
+
+For signs \(x_i\in\{-1,1\}\) in transfer order, the normalized path density is the constant coefficient of
+\((J+x_kB)\cdots(J+x_1B)1\). For \(d=0\) it equals one. Suppose \(d>0\).
+Let \(E,O\) be the closed spans of \(B^{2j}1,B^{2j+1}1\) respectively, for \(j\ge0\).
+They are orthogonal by skew-adjointness. Their sum contains the entire iteration, and \(B\) on this sum has blocks \(\left(\begin{smallmatrix}0&-T^*\\T&0\end{smallmatrix}\right)\) with \(T1=v\).
+After step \(i\), multiply the odd component by \(x_i\). The transfer from the previous transformed state is
+\[
+ D_t=\begin{pmatrix}J&tT^*\\T&0\end{pmatrix},\qquad t=-x_ix_{i-1}.
+\]
+The initial odd component vanishes, so use \(t=-1\) for the first step. A word with \(r\) flips has \(r\) plus transfers and \(k-r\) minus transfers. Its final even mean is the normalized density.
+
+\begin{lemma}\label{lem:metric}
+Put
+\[
+ p=\frac{2}{1+a},\quad q=\frac{2}{1-a},\quad
+ h=\frac{1-pd}{a},\quad g=\frac{1-d-d^2}{a},\quad
+ M=\begin{pmatrix}I&-gJT^*\\-gTJ&hI\end{pmatrix}.
+\]
+Then \(M\) is positive definite, \(D_-^*MD_-\le e^{-pd}M\), and \(D_+^*MD_+\le e^{qd}M\).
+\end{lemma}
+\begin{proof}
+It suffices to use multipliers
+\(\lambda_-=1-pd+(pd)^2/2-(pd)^3/6\) and
+\(\lambda_+=1+qd+(qd)^2/2\), by Taylor's theorem. The certificate below gives \(h-g^2d>0\), which proves positivity and coercivity of the metric by completing the square.
+
+Enlarge \(E\) to \(\widetilde E=E\oplus O\) and extend \(1\) by zero. Define \(S:\widetilde E\to O\) by
+\[
+ S=[T,\,(aI-TT^*)^{1/2}].
+\]
+Then \(SS^*=aI\), \(S1=v\), and \(P=S^*S/a\) is a projection. Construct the enlarged transfer and metric by replacing \(T\) by \(S\) and \(J\) by projection onto the embedded \(1\). The enlarged metric is \(M\oplus I\), in reordered coordinates, since its only mixed term uses \(S1=v\). Projecting away the added even coordinates therefore cannot increase its norm. For either sign, the original transfer is precisely the compression of the enlarged one. Thus a one-step estimate on the enlargement suffices at each step.
+
+The span of \(1,P1\) in the even space and \(v\) in the odd space reduces both enlarged operators and their adjoints: \(SP1=v\), \(S^*v=aP1\), and \(\ip{1}{P1}=\|P1\|^2=d/a\in(0,1)\).
+On its complement \(J=0\), so it suffices that \(\lambda_t\ge ha\) and \(\lambda_t h\ge a\). The former follows from \(ha=1-pd\) and \(0<pd<1\), and the latter is the first minor below.
+In the three-dimensional summand, choose even basis \(1,(P1-(d/a)1)/\|P1-(d/a)1\|\) and odd basis \(v/\sqrt d\).
+With \(u=\sqrt d,\ w=\sqrt{a-d}\), the resulting matrices are
+\[
+ D_t=\begin{pmatrix}1&0&tu\\0&0&tw\\u&w&0\end{pmatrix},
+ \qquad M=\begin{pmatrix}1&0&-gu\\0&1&0\\-gu&0&h\end{pmatrix}.
+\]
+Write \(X=\lambda-1+(2g-h)d,\ Y=\lambda-h(a-d),\ V=\lambda h-a\), and
+\(H=g-h,\ K=-\lambda g-t+tgd,\ L=tgd\).
+The slack matrix \(\lambda M-D_t^*MD_t\) has diagonal \(X,Y,V\) and off-diagonal entries \(Huw,Ku,Lw\) in that order. In reverse coordinate order its leading minors are \(V,\ S_2=YV-L^2(a-d)\) and
+\[
+ S_3=XYV+2HKL d(a-d)-XL^2(a-d)-YK^2d-VH^2d(a-d).
+\]
+
+Here is the exact arithmetic step. For each expression \(F\) in the table, write \(P_F=F D/d^j\); the displayed \(D\) is positive. Each \(P_F\) is an integer polynomial of the stated bidegree. The rational interval below contains \(4/\pi^2\) by \(3.14159<\pi<3.14160\).
+\begin{center}\small
+\begin{tabular}{@{}l l c c@{}}\toprule
+ \(F\)&\(D\)&\(j\)&Bidegree \((m,n)\)\\\midrule
+ \(h-g^2d\)&\(a^2(1+a)\)&0&(2,5)\\
+ \(V_-\)&\(3a(1+a)^4\)&0&(6,4)\\
+ \(S_{2,-}\)&\(9a^2(1+a)^7\)&1&(9,6)\\
+ \(S_{3,-}\)&\(27a^3(1+a)^{10}\)&3&(13,11)\\
+ \(V_+\)&\(a(1-a)^2(1+a)\)&0&(5,3)\\
+ \(S_{2,+}\)&\(a^2(1-a)^4(1+a)^2\)&1&(8,6)\\
+ \(S_{3,+}\)&\(a^3(1-a)^6(1+a)^2\)&3&(11,8)\\\bottomrule
+\end{tabular}
+\end{center}
+For the rectangle \([4052/10000,4054/10000]\times[0,1/3]\), form
+\[
+ [10000(1+x)]^m[3(1+y)]^n
+ P_F\!\left(\frac{4052+4054x}{10000(1+x)},\frac{y}{3(1+y)}\right).
+\]
+The accompanying checker expands the seven arrays by the binomial theorem. Every coefficient is a strictly positive integer, including every corner coefficient. Bihomogenization gives strict positivity up to all four edges. Thus \(V,S_2,S_3>0\) for \(d>0\). Sylvester's criterion completes the proof.
+\end{proof}
+
+\paragraph{Uniform lower bound.}
+The starting vector \((1,0)\) has \(M\)-norm one. Completing the square shows that taking the mean of the final even component costs at most \((1-g^2d/h)^{-1/2}\) in this norm. Its logarithm is bounded by \(Cd\) for an absolute \(C\): \(h-g^2d\) has a positive minimum on the closed variance interval, and the quotient of the logarithm by \(d\) has a finite limit at zero. Lemma~\ref{lem:metric} therefore gives
+\[
+ 2^k t(P,W)\le \exp\!\left(Cd+\tfrac12 d[-p(k-r)+qr]\right).
+\]
+For any \(\eta>0\), the right hand side is at most one for all sufficiently large \(k\) with \(r/k\le p/(p+q)-\eta\), uniformly in the host. Given a finite tournament, realize it as an equal-block kernel, filling each diagonal block with \(1/2\). This preserves the contribution of each homomorphism and only adds nonnegative contributions. Since \(p/(p+q)=(1-a)/2\), the desired liminf follows.
+
+\section{A matching family of witnesses}
+On the circle with uniform measure, take \(B_0(x,y)=b\,\operatorname{sgn}\sin(2\pi(y-x))\), \(0<b<1\). Let \(v(x)=\sqrt 2\cos(2\pi x)\), \(D(x,y)=v(x)-v(y)\), and \(B=B_0+\epsilon D\). The signed kernel is admissible when \(2\sqrt2|\epsilon|\le1-b\). We have \(B_01=0,\ D1=v,\ \|v\|=1\). Integration over the two semicircles gives \(B_0v=-(2b/\pi)\sqrt2\sin(2\pi x)\) and hence \(B_0^2v=-zv\) with \(z=4b^2/\pi^2\).
+Expand the normalized density at a fixed \(k\) as a polynomial in \(\epsilon\). Consecutive runs of selected \(B\)'s factor across the intervening \(J\)'s. Odd runs have zero constant coefficient. For a run of length \(2s\), skew-adjointness gives
+\[
+ \ip{1}{B^{2s}1}=(-1)^s\|B^s1\|^2
+ =(-1)^s\epsilon^2(z^{s-1}+O_k(\epsilon)).
+\]
+Thus only single even runs enter the coefficient of \(\epsilon^2\), which equals
+\[
+ \sum_{s=1}^{\lfloor k/2\rfloor}(-1)^s z^{s-1}
+ \sum_{i=1}^{k-2s+1}\prod_{j=i}^{i+2s-1} x_j.
+\]
+Choose a directed prefix with fraction \(1-\theta\) of the arcs and an alternating suffix with fraction \(\theta\), up to integer rounding. For fixed \(s\) the normalized inner sum tends to \(1-\theta+(-1)^s\theta\), since only \(O(s)\) intervals meet an endpoint or the join. The geometric majorant \(z^{s-1}\) is summable. Dividing the coefficient by \(k\) therefore gives limit
+\[
+ -\frac{1-\theta}{1+z}+\frac{\theta}{1-z}.
+\]
+For any \((1-a)/2<\theta<1\), choose \(b<1\) close enough to one that the limit is positive. At each sufficiently large \(k\), take a sufficiently small nonzero \(\epsilon\) after fixing \(k\). The resulting kernel has strict excess at \(\theta k+O(1)\) flips. Sample \(N\) coordinates independently, then orient each unordered pair independently with the corresponding kernel probability. The contribution from injective path maps has expectation \((N)_{k+1}N^{-(k+1)}t(P,W)\), exceeding \(2^{-k}\) for sufficiently large \(N\); here \((N)_{k+1}\) is the falling factorial. Some finite realization violates the benchmark. Letting \(\theta\) decrease to \((1-a)/2\) gives the limsup and proves Theorem~\ref{th:flip}.
+
+\section{How this was found and checked}
+\paragraph{Provenance.} An AI-agent research pipeline used the second-order expansion at a regular carousel to identify the constant, then sought one quadratic form for the two signed transfers. Other agents independently reviewed the proof. External peer review and line-by-line human verification are outstanding.
+\paragraph{Verification.} The accompanying file \path{search/Misc/tournament_flip_exact.py} checks the bivariate polynomial calculation using Python and SymPy with integer coefficients. A second, kernel-checked certificate uses Lean 4.33.1 and Mathlib. In \path{search/Misc/TournamentFlipMetric.lean}, the theorem \texttt{spectral\_minors\_pos} verifies the seven signs at \(a=4/\pi^2\), \texttt{complement\_rates} checks the other complement bound, and \texttt{spectral\_transfer\_le} proves both three-dimensional quadratic inequalities for every real vector. Their reported axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The reduction to transfer operators, extremal construction and full limiting theorem are justified mathematically in this paper. The full theorem has no Lean formalization in this submission.
+
+\begin{thebibliography}{9}
+\bibitem{chen} H. Chen and Y. Lin, \emph{Oriented paths with few direction flips are tournament anti-Sidorenko}, 2026. \url{https://arxiv.org/abs/2609.14655}.
+\bibitem{grzesik} A. Grzesik, D. Il'kovi\v c, B. Kielak and D. Kr\'a\v l, \emph{Quasirandom-forcing orientations of cycles}, SIAM J. Discrete Math. \textbf{37} (2023), 2689--2716.
+\bibitem{ma} H. Ma and W. Zhang, \emph{Convergence of Chen and Lin's direction-flip threshold}, version 2, 2026. \url{https://doi.org/10.5281/zenodo.24485687}.
+\bibitem{sah} A. Sah, M. Sawhney and Y. Zhao, \emph{Paths of given length in tournaments}, Combinatorial Theory \textbf{3} (2023), no.~2, paper~5. \url{https://arxiv.org/abs/2012.00262}.
+\end{thebibliography}
+\end{document}
