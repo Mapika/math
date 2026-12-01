@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{1E415C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered,
+ pdfdisplaydoctitle,pdftitle={Modular Hadamard matrices at every sufficiently large multiple of four},
+ pdfauthor={Mapika mathematical research},pdfsubject={Combinatorial designs and formal verification}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\MH}{\operatorname{MH}}\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\file}[2]{\href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/Unsolved/Papers/#1.lean}{\nolinkurl{#2}}}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\title{\bfseries Modular Hadamard matrices at every\\ sufficiently large multiple of four}
+\author{Mapika mathematical research}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each positive integer $M$, we prove that every sufficiently large multiple of four is the order of a sign matrix whose distinct rows have dot product divisible by $M$. The proof constructs ordinary Hadamard matrices with arbitrarily large quarter-orders in every prescribed residue class. A weighing matrix embedded in one such starting matrix then permits repeated enlargement at fixed modulus. When $4\mid M$, the result determines all sufficiently large admissible orders. The full theorem, including its finite-field input, has been verified in Lean.
+\end{abstract}
+
+\section{The order problem}
+Write $\MH(n,M)$ if an $n\times n$ matrix $H$ with entries in $\{-1,1\}$ satisfies
+\[
+ HH^{\mathsf T}\equiv nI_n\pmod M .
+\]
+The diagonal entries already equal $n$. Thus the condition concerns the dot products of distinct rows. We use $\MH(n,0)$ for ordinary Hadamard matrices, where the Gram identity is an equality over the integers.
+
+\begin{theorem}\label{th:main}
+For every integer $M\ge1$ there is a bound $B(M)$ such that $\MH(n,M)$ holds for every $n\ge B(M)$ divisible by four. If $4\mid M$, the bound can be chosen so that for all $n\ge B(M)$,
+\[
+                    \MH(n,M)\quad\Longleftrightarrow\quad 4\mid n .
+\]
+\end{theorem}
+
+Eliahou and Kervaire proposed existence at every positive multiple of four \cite{ek}. The theorem settles its asymptotic form for arbitrary fixed modulus. Kline's Theorem~G establishes existence at all sufficiently large orders divisible by a modulus-dependent power of two, and Theorem~H treats additional residue classes \cite{kline}. Here the divisor of the order is four for every modulus. The threshold may depend on $M$. The finite orders below it and the classical conjecture for ordinary Hadamard matrices remain open in general.
+
+\paragraph{Proof strategy.} First construct an ordinary matrix whose order divided by four lies in any desired arithmetic progression. Next find a fixed sign pattern in that matrix and keep it through an enlargement that is repeatable modulo $M$. Finitely many starting matrices then suffice, one for each of the residue classes used in Section~\ref{sec:enlarge}.
+
+\paragraph{An example.} At $M=24$, the theorem gives all sufficiently large orders in each of $0,4,8,12,16,20\pmod{24}$. The three-row argument at the end of Section~\ref{sec:enlarge} excludes the other residue classes. The same choice of order divisor, four, works as further prime factors are added to the modulus.
+
+\clearpage
+\section{Ordinary quarter-orders in arithmetic progressions}\label{sec:ordinary}
+To obtain a modular matrix at every sufficiently large multiple of four we first need ordinary starting orders in a prescribed class. 
+\begin{theorem}\label{th:quarter}
+For every \(D\ge1\), integer \(z\) and real \(T\), there exists \(j>T\) with \(j\equiv z\pmod D\) and \(\MH(4j,0)\).
+\end{theorem}
+Seberry Wallis's asymptotic construction \cite{seberry} already implies this conclusion for every class modulo odd $D$, and more generally when the largest power of two dividing $D$ also divides $z$. The proof below also reaches the classes of smaller $2$-adic valuation. The survey's Problem 12 asks for ordinary existence at every member of some infinite arithmetic progression \cite{survey}.
+
+\subsection{Complementary signs over an additive group}
+For a finite abelian group \(G\), write \(A^*\) for group-ring inversion in \(\Z[G]\), and \([0]\) for its multiplicative identity. At a prime \(q\equiv3\pmod8\), take \(G=(\F_{q^2},+)\). By Theorem 6 and the point-multiplicity observation immediately preceding Theorem 7 of Xia, Xia, Seberry and Zuo \cite{xia}, there are four sets \(D_i\subseteq G\) of size \(q(q-1)/2\), with even total membership at every point and with
+\[
+ \sum_i\#\{x:x,x+h\in D_i\}=q(q-2)\quad(h\ne0).
+\]
+The \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/search/Wiki2/xia_difference_sets_blueprint.md}{independent derivation of the difference sets} and its Lean formalization also give this precise additive-group statement. Their square-order \(T\)-matrix family has an earlier construction by Xia and Xia \cite{xiaold}. The additive group matters for the product below.
+
+Let \(a_i=1-2\mathbf1_{D_i}\) as functions on \(G\). For nonzero \(h\), their total autocorrelation is \(4q^2-8q(q-1)+4q(q-2)=0\). It is \(4q^2\) at zero. Pointwise the four values form an even-parity sign vector. The eight such vectors are exactly the rows of the symmetric Sylvester matrix \(H_4\) and their negatives. Hence \(T=H_4a/4\) consists of four integer functions, exactly one nonzero with value \(\pm1\) at each point. Orthogonality of \(H_4\) gives
+\begin{equation}\label{eq:sds}
+             \sum_{i=1}^4 T_i T_i^*=q^2[0].
+\end{equation}
+
+\subsection{Two four-block Paley constructions}
+Let \(e=2\) and \(P\) be a prime \(1\pmod4\), or let \(e=4\) and \(P\) be a prime \(3\pmod8\). Put \(b=(P+1)/e\), which is odd. We use the construction of Paley \cite{paley} in the following block form. We require an ordinary matrix of order \(4b\) partitioned into \(4\times4\) circulant blocks of size \(b\).
+
+Identify \(\F_{P^2}\) with a two-dimensional \(\F_P\)-space. Multiplication by a norm-one element has determinant one. The norm-one group is cyclic of order \(P+1\), and its subgroup of order \(b\) acts freely on projective lines. Indeed a multiplier fixing a line belongs to \(\F_P^\times\), and there its norm is its square. Only \(+1\) in this odd-order subgroup can have square one. Choose representatives \(v_i\) of the projective lines equivariantly along the orbits. Define \(C_{ij}=\chi_P(\det(v_i,v_j))\), with \(\chi_P(0)=0\). The action preserves \(C\). Its Gram diagonal is \(P\). For \(i\ne j\), enumerate lines by \([v_i+t v_j]\), \(t\in\F_P\), together with \([v_j]\). Rescaling representatives preserves the product of the two characters. The exceptional line contributes zero and the other summands are a fixed sign times \(\chi_P(t)\). Thus
+\[
+      CC\tr=PI,\qquad C\tr=\chi_P(-1)C .
+\]
+For \(e=4\), \(C+I\) is a real Hadamard matrix on four orbits. For \(e=2\), \(C\) is symmetric. The Paley-II construction gives a Hadamard matrix on four orbits across two copies of the projective line, namely
+\[
+       \begin{pmatrix} C+I&C-I\\ C-I&-C-I\end{pmatrix}.
+\]
+
+In each orbit label by the same cyclic generator. Then all sixteen blocks are circulant sign matrices. Identify them with \(N_{ij}\in\Z[\Z/b]\). Their block-row orthogonality reads \(\sum_j N_{ij}N_{kj}^*=4b\delta_{ik}[0]\).
+
+On \(G\times\Z/b\) set \(A_j=\sum_i T_i\otimes N_{ij}\). All its coefficients are signs because the supports of the \(T_i\) partition \(G\). Using the block-row identity and \eqref{eq:sds} gives \(\sum_j A_jA_j^*=4bq^2[0]\). The abelian-group Goethals--Seidel construction therefore gives an ordinary Hadamard matrix of order \(4bq^2\). This is a Seberry--Yamada substitution \cite{product}, with the commuting translations and the inversion permutation on \(G\times\Z/b\). The exact array identity on finite abelian groups is \file{HadamardGoethalsSeidel}{HadamardGoethalsSeidel.construct}.
+
+\begin{proof}[Proof of Theorem~\ref{th:quarter}]
+First take \(z\) odd. Choose \(e\in\{2,4\}\) so that \(ez\not\equiv1\pmod3\) if \(3\mid D\). This is possible by taking \(e=4\) if \(2z\equiv1\pmod3\) and \(e=2\) otherwise. At each prime \(r\ge5\) dividing \(D\), at least two nonzero squares exist. Choose \(a_r\ne0\) with \(a_r^2\ne ez\pmod r\), and use \(a_3=1\) when needed. Choose a prime \(q\equiv3\pmod8\) with \(q\equiv a_r\pmod r\) at all odd \(r\mid D\). The CRT and Dirichlet's theorem apply since all prescribed classes are units.
+
+Now choose arbitrarily large primes
+\[
+               P\equiv ez(q^2)^{-1}-1\pmod{8D}.
+\]
+This class is odd and is nonzero modulo every odd \(r\mid D\) by construction. For \(e=2\) it is \(1\pmod4\), and for \(e=4\) it is \(3\pmod8\). The preceding product gives \(\MH(4j,0)\) with \(j=q^2(P+1)/e\equiv z\pmod D\), because $q^2(P+1)-ez$ is a multiple of $8D$ and $e\mid8$. With $q$ fixed, these values of $j$ grow without bound. To cover any residue \(z\), write a positive representative as \(2^t z_0\) with \(z_0\) odd. Tensor each matrix at class \(z_0\bmod D\) with the Sylvester matrix of order \(2^t\). This includes the class zero.
+\end{proof}
+
+\section{Enlarging a prescribed sign submatrix}\label{sec:enlarge}
+A weighing matrix \(W\) of order \(s\) and weight \(\ell\) has entries in \(\{0,\pm1\}\) and \(WW\tr=\ell I_s\). Choose a sign matrix \(C\) by filling the zeros of \(W\) with arbitrary signs.
+
+\begin{lemma}\label{lem:enlarge}
+Let \(M\ge1\) and \(n\equiv4\ell\pmod M\). If a matrix witnessing \(\MH(n,M)\) contains \(C\) on some ordered rows and ordered columns, then \(\MH(n+sM,M)\) has a witness containing the same \(C\).
+\end{lemma}
+\begin{proof}
+Replace each selected row and column by \(v=M+1\) copies indexed by \(a\in\{0,\ldots,v-1\}\). Copy the old sign whenever its row or column is unselected. At a selected cell \((i,j)\), replace \(C_{ij}\) by the block
+\[
+           C_{ij}J_v-2W_{ij}(J_v-I_v).
+\]
+These are signs, since \(W_{ij}\) is zero or equals \(C_{ij}\). Choosing phase zero in each group recovers the marked submatrix.
+
+For old signs \(c,e\) and corresponding weights \(u,w\), the contribution from a selected column group to the dot product of rows at phases \(a,b\) is
+\[
+ \sum_y(c-2u\mathbf1_{y\ne a})(e-2w\mathbf1_{y\ne b})
+      \equiv ce-4uw\mathbf1_{a\ne b}\pmod M .
+\]
+For unselected rows use weight zero. Each single indicator sums to \(v-1\). The joint indicator sums to \(v-1\) or \(v-2\) according as \(a=b\) or \(a\ne b\). Different old rows have zero correction by \(WW\tr=\ell I\). Two distinct copies of the same old row have product \(n-4\ell=0\pmod M\). The order increases by \(sM\).
+\end{proof}
+
+\paragraph{Embedding a fixed pattern.} For every \(\ell\ge0\) there is a symmetric weighing matrix of order \(s=2^\ell\) and weight \(\ell\). Start with \(W_0=[0]\) and iterate
+\[
+       W_{\ell+1}=\begin{pmatrix}W_\ell&I\\ I&-W_\ell\end{pmatrix}.
+\]
+Squaring gives \((\ell+1)I\). For each fixed completed pattern \(C\) of size \(s\), every sufficiently large ordinary Hadamard matrix contains \(C\) on independently chosen rows and columns. This follows from Frankl--Rödl--Wilson, Theorem 1.4 \cite{frw}. For completeness, fix \(s\) candidate column sets, initially all columns. At stage \(t\), each has cardinality at least \(n/4^t\). For a candidate set \(S\), column orthogonality gives
+\[
+          \sum_i\left(\sum_{j\in S} H_{ij}\right)^2=n|S|.
+\]
+At most \(4n/|S|\) rows have imbalance exceeding \(|S|/2\). Outside their union for the \(s\) sets and the \(t\) previously selected rows, choose one row. In every set, at least a quarter of the columns have the sign prescribed by the next row of \(C\). Keep those columns. For fixed \(s\) and \(n>(s+1)4^{s+1}+s\) the selection is possible at every step, and at the end each set has at least \(s\) columns. Choose one distinct representative from each set. This is also the argument in \file{HadamardFixedPattern}{HadamardFixedPattern.embeds_of_row_gram}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For each residue of the quarter-order modulo \(M\) choose its least nonnegative representative \(\ell\). Fix the preceding \(W,C\) of order \(s=2^\ell\) and put \(D=sM\). For each \(z\bmod D\) above \(\ell\bmod M\), Theorem~\ref{th:quarter} supplies \(j_z\equiv z\pmod D\) with an ordinary matrix of order \(4j_z\) large enough to contain \(C\). Reducing modulo \(M\) gives a marked starter with \(4j_z\equiv4\ell\pmod M\).
+
+If \(i\ge j_z\) and \(i\equiv z\pmod D\), then \(4(i-j_z)\) is a nonnegative multiple of \(D\). Apply Lemma~\ref{lem:enlarge} exactly \(4(i-j_z)/D\) times, retaining the pattern at every step, to obtain \(\MH(4i,M)\). With \(M\) fixed there are finitely many pairs \((\ell,z)\), so \(4\max j_z\) is a valid threshold. For the converse, suppose $4\mid M$ and $n\ge3$. Negate columns as needed to make the first row all ones. If two other rows have sums $S_1,S_2$ and dot product $d$, the number $N$ of columns where both signs are positive satisfies
+\[
+                   4N=n+S_1+S_2+d .
+\]
+Row orthogonality makes $S_1,S_2,d$ divisible by four, so $4\mid n$.
+\end{proof}
+
+
+\clearpage
+\section{Formal verification and scope}
+The \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/Unsolved/Papers/HadamardAllModuliUnconditional.lean}{unconditional Lean module} contains the three endpoints \texttt{ordinary\_progression}, \texttt{integer\_matrices} and \texttt{eventual\_iff}. The middle declaration quantifies over integer sign matrices and asserts the Gram congruence entry by entry. Its finite-field input is supplied by the \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/Unsolved/Papers/HadamardXiaDifferenceSets.lean}{formalized difference-set theorem}. The \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/Unsolved/Papers/HadamardXiaSets.lean}{finite-field proof} establishes the counts used in Section~\ref{sec:ordinary} independently of the printed multiplication table.
+
+The written proof uses ordinary starters in all quarter-order classes. The Lean proof uses the same starters for odd quarter-orders and handles multiples of eight by a separate product of two Paley factors. All three endpoints have precisely the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/scripts/check.sh}{verification script} rebuilds the formal development. The accompanying \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/search/Wiki2/hadamard_all_moduli.py}{integer replay} checks the product construction at orders 108, 252 and 1452.
+
+\paragraph{Provenance and prior work.}
+This manuscript presents the project's AI-assisted proof, with independent internal adversarial review recorded in the \href{https://github.com/Mapika/math/blob/a96f966c8bdadc11af4f3925cafd3bae803cc6b7/HADAMARD-REVIEW.md}{review register}. Its literature search covered the modular constructions of Eliahou--Kervaire, Kuperberg and Kline, the Hadamard survey, ordinary asymptotic results and public archives. The search found no earlier proof for every positive modulus. Contemporaneous work by \href{https://github.com/4ndrxxs/kuperberg-modular-hadamard}{4ndrxxs} covers families with restricted prime factors. Li's deposit announces all orders divisible by four at moduli 128 and 256 \cite{li}. Historical priority and external peer review remain open.
+
+\begin{thebibliography}{10}
+\bibitem{ek} S.~Eliahou and M.~Kervaire, A survey on modular Hadamard matrices, \emph{Morfismos} \textbf{7} (2003), no.~2, 17--45. \href{https://morfismos.cinvestav.mx/sites/default/files/Upload/vol07-n2-2.pdf}{Journal article}.
+\bibitem{survey} R.~Egan, I.~S.~Kotsireas, S.~London and P.~Ó~Catháin,
+\emph{Recent progress in the construction of Hadamard matrices}, 2026, especially Theorem 3 and Problems 10--12. \href{https://arxiv.org/abs/2610.27175v2}{arXiv:2610.27175v2}.
+\bibitem{frw} P.~Frankl, V.~Rödl and R.~M.~Wilson, The number of submatrices of a given type in a Hadamard matrix and related results, \emph{J. Combin. Theory Ser. B} \textbf{44} (1988), 317--328. \href{https://doi.org/10.1016/0095-8956(88)90040-8}{DOI 10.1016/0095-8956(88)90040-8}.
+\bibitem{kline} J.~Kline, \emph{Modular Hadamard matrices at large orders}, preprint and source archive, 21 November 2026. \href{https://doi.org/10.5281/zenodo.24421216}{DOI 10.5281/zenodo.24421216}.
+\bibitem{li} Y.~C.~D.~Li, \emph{Hadamard matrices modulo 128 and 256 at every order divisible by four}, public deposit record, 27 November 2026. \href{https://doi.org/10.5281/zenodo.24590879}{DOI 10.5281/zenodo.24590879}.
+\bibitem{paley} R.~E.~A.~C.~Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{DOI 10.1002/sapm1933121311}.
+\bibitem{seberry} J.~Seberry Wallis, On the existence of Hadamard matrices, \emph{J. Combin. Theory Ser. A} \textbf{21} (1976), 188--195. \href{https://doi.org/10.1016/0097-3165(76)90062-5}{Publisher record}.
+\bibitem{product} J.~Seberry and M.~Yamada, \emph{Products of Hadamard, Williamson and other orthogonal matrices using \(M\)-structures}. \href{https://documents.uow.edu.au/~jennie/WEBPDF/139_1990.pdf}{Authors' paper}.
+\bibitem{xiaold} M.~Xia and T.~Xia, \emph{A family of \(C\)-partitions and \(T\)-matrices}, \emph{J. Combin. Des.} \textbf{7} (1999), 269--281. \href{https://doi.org/10.1002/(SICI)1520-6610(1999)7:4<269::AID-JCD4>3.0.CO;2-L}{Publisher record}.
+\bibitem{xia} M.~Xia, T.~Xia, J.~Seberry and G.~Zuo, A new method for constructing \(T\)-matrices, \emph{Australas. J. Combin.} \textbf{32} (2005), 61--78, Theorems 6--7. \href{https://documents.uow.edu.au/~jennie/WEBPDF/2005_11.pdf}{Authors' paper}.
+\end{thebibliography}
+\end{document}
